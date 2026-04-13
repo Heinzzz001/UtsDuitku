@@ -1,0 +1,9 @@
+<resources>
+    <color name="green_primary">#1FAA59</color>
+    <color name="green_dark">#148143</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#1C1C1E</color>
+    <color name="cream_bg">#FFF9F1</color>
+    <color name="brown_soft">#8B7355</color>
+    <color name="red_text">#D92D20</color>
+</resources>
