@@ -43,7 +43,11 @@ public class HomeFragment extends Fragment {
         btnTambahPemasukan = v.findViewById(R.id.btnTambahPemasukan);
         btnTambahPengeluaran = v.findViewById(R.id.btnTambahPengeluaran);
 
-        prefs = requireContext().getSharedPreferences("duitku_data", Context.MODE_PRIVATE);
+        // Ambil username dari session untuk membedakan data antar user
+        SharedPreferences sessionPrefs = requireContext().getSharedPreferences("session", Context.MODE_PRIVATE);
+        String username = sessionPrefs.getString("username", "default");
+
+        prefs = requireContext().getSharedPreferences("duitku_data_" + username, Context.MODE_PRIVATE);
         gson = new Gson();
 
         loadData();
@@ -63,6 +67,8 @@ public class HomeFragment extends Fragment {
         if (!json.isEmpty()) {
             Type type = new TypeToken<List<Transaction>>(){}.getType();
             transactions = gson.fromJson(json, type);
+        } else {
+            transactions = new ArrayList<>();
         }
     }
 

@@ -41,7 +41,11 @@ public class HistoryFragment extends Fragment {
 
         setHasOptionsMenu(true);
 
-        prefs = requireContext().getSharedPreferences("duitku_data", Context.MODE_PRIVATE);
+        // Ambil username dari session untuk membedakan data antar user
+        SharedPreferences sessionPrefs = requireContext().getSharedPreferences("session", Context.MODE_PRIVATE);
+        String username = sessionPrefs.getString("username", "default");
+
+        prefs = requireContext().getSharedPreferences("duitku_data_" + username, Context.MODE_PRIVATE);
         gson = new Gson();
 
         loadTransactions();
@@ -66,13 +70,12 @@ public class HistoryFragment extends Fragment {
             Type type = new TypeToken<List<Transaction>>(){}.getType();
             transactions = gson.fromJson(json, type);
 
-            // 🔥 PERBAIKAN: Balik urutan jadi yang terbaru di ATAS
+            // Balik urutan jadi yang terbaru di ATAS
             List<Transaction> reversed = new ArrayList<>();
             for (int i = transactions.size() - 1; i >= 0; i--) {
                 reversed.add(transactions.get(i));
             }
             transactions = reversed;
-//            Collections.reverse(transactions);
         } else {
             transactions = new ArrayList<>();
         }
